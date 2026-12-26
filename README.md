@@ -21,8 +21,8 @@ The dataset is not included in this repository. Download it from Kaggle and save
 3. **Confirmatory analysis:** assumption checks (Shapiro-Wilk, Levene, Q-Q plots), Mann-Whitney U, Kruskal-Wallis with Bonferroni post-hoc, Mantel-Haenszel stratification by age
 4. **Missing data:** Little's MCAR test, missingness-indicator models, structural missingness rule for children under 10, stratified train/test split *before* imputation, Predictive Mean Matching for BMI, probabilistic multinomial imputation for smoking status (fitted on the training set only)
 5. **Feature engineering and selection:** log transforms, clinical threshold and interaction terms; filter (ANOVA F, mutual information), wrapper (RFECV) and embedded (L1) selection with a consensus vote, plus an in-CV leakage check
-6. **Dimension reduction:** PCA (11 components for 90% variance) and t-SNE with perplexity tuning
-7. **Modelling:** logistic regression with assumption checks (VIF, Box-Tidwell, Cook's distance), quadratic and spline age terms, Ridge / Lasso / Elastic Net with 5-fold CV tuning, cost-sensitive weighting vs. SMOTE (SMOTENC as a sensitivity check)
+6. **Dimension reduction:** PCA (11 components for 90% variance), t-SNE with perplexity tuning, and UMAP visualization
+7. **Modelling:** logistic regression with assumption checks (VIF, Box-Tidwell, Cook's distance, EPV, Hosmer-Lemeshow, and test-set calibration), quadratic and spline age terms, Ridge / Lasso / Elastic Net with 5-fold CV tuning, cost-sensitive weighting vs. SMOTE (SMOTENC as a sensitivity check)
 8. **Evaluation:** 5-fold CV AUC, test ROC-AUC with bootstrap CIs, sensitivity, specificity, F1, Cohen's kappa, paired bootstrap AUC comparisons, Youden threshold
 
 ## Key results
@@ -43,7 +43,7 @@ The dataset is not included in this repository. Download it from Kaggle and save
 ## How to run
 
 ```bash
-pip install pandas numpy scipy matplotlib seaborn statsmodels scikit-learn imbalanced-learn pyampute
+pip install pandas numpy scipy matplotlib seaborn statsmodels scikit-learn imbalanced-learn pyampute umap-learn
 python stroke_analysis.py
 ```
 
