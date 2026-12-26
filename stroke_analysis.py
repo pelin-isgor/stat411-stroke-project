@@ -1173,3 +1173,47 @@ r_nc, _ = eval_model("Base LR (All, SMOTENC)",
 print(f"SMOTENC | Test AUC={r_nc['ROC_AUC']:.4f} | Sens={r_nc['Sensitivity']:.2f} | Spec={r_nc['Specificity']:.4f} "
       f"| F1={r_nc['F1']:.4f} | Kappa={r_nc['Kappa']:.4f}")
 
+
+
+
+
+
+
+# ============================================================
+# EXTRA: Hosmer-Lemeshow goodness-of-fit + Events per variable (EPV)
+# ============================================================
+def hosmer_lemeshow(y_true, y_prob, g=10):
+    d = pd.DataFrame({"y": np.asarray(y_true), "p": np.asarray(y_prob)})
+    d["grp"] = pd.qcut(d["p"].rank(method="first"), g, labels=False)
+    t = d.groupby("grp").agg(obs=("y", "sum"), exp=("p", "sum"), n=("y", "size"))
+    hl = (((t["obs"] - t["exp"]) ** 2) / (t["exp"] * (1 - t["exp"] / t["n"]))).sum()
+    return hl, stats.chi2.sf(hl, g - 2)
+
+p_hl = clean_sm.predict(sm.add_constant(X_tr_quad[clean_cols]))
+hl_stat, hl_p = hosmer_lemeshow(y_train, p_hl)
+print(f"\n--- Hosmer-Lemeshow (clean final model, train, 10 groups) --- "
+      f"chi2(8) = {hl_stat:.2f}, p = {hl_p:.4f}")
+
+n_events = int(np.sum(y_train))
+print(f"--- Events per variable --- events = {n_events}, terms = {len(clean_cols)}, "
+      f"EPV = {n_events / len(clean_cols):.1f}")
+for g in (8, 12):
+    s_, p_ = hosmer_lemeshow(y_train, p_hl, g)
+    print(f"HL g={g}: chi2({g-2}) = {s_:.2f}, p = {p_:.4f}")
+p_te = clean_sm.predict(sm.add_constant(X_te_quad[clean_cols], has_constant="add"))
+s_, p_ = hosmer_lemeshow(y_test, p_te)
+print(f"HL TEST: chi2(8) = {s_:.2f}, p = {p_:.4f}")
+lp = np.log(p_te / (1 - p_te))
+cal = sm.Logit(np.asarray(y_test), sm.add_constant(np.asarray(lp))).fit(disp=0)
+print(f"Calibration slope (test) = {cal.params[1]:.3f}, mean pred = {p_te.mean():.4f}, obs rate = {np.mean(y_test):.4f}")
+d = pd.DataFrame({"y": np.asarray(y_train), "p": np.asarray(p_hl)}); d["g"] = pd.qcut(d["p"].rank(method="first"), 10, labels=False)
+print(d.groupby("g").agg(obs=("y","sum"), exp=("p","sum"), n=("y","size")).round(1).to_string())
+
+
+
+
+
+
+
+
+
