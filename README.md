@@ -52,7 +52,7 @@ All tables are printed to the console and all figures are saved to `figs/`. The 
 ## Repository structure
 
 ```
-stroke_analysis.py   full analysis (steps 1-14)
+stroke_analysis.py   full analysis (steps 1-14 plus goodness-of-fit checks)
 figs/                figures produced by the script
 ```
 
