@@ -1,6 +1,6 @@
 # =============================================================================
 # STAT 411 Term Project - Stroke Prediction (Pelin İŞGÖR)
-# Requirements: pip install pandas numpy scipy matplotlib seaborn statsmodels scikit-learn imbalanced-learn pyampute
+# Requirements: pip install pandas numpy scipy matplotlib seaborn statsmodels scikit-learn imbalanced-learn pyampute umap-learn
 # Data: download the Kaggle 'Stroke Prediction Dataset' (fedesoriano) and save it as 411data.csv
 #       in the same folder as this script.
 # Tested with: Python 3.12, scikit-learn 1.9, imbalanced-learn, statsmodels
